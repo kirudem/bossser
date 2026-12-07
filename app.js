@@ -119,8 +119,22 @@
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
   const esc = (str='') => String(str).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const posterUrl = (m) => m.poster || '';
-  const backdropUrl = (m) => m.backdrop || m.poster || '';
+  function posterUrl(m) {
+    // Prefer KP poster when available (same source family as reference; more reliable in RU).
+    if (m && m.kp) return `https://st.kp.yandex.net/images/film_big/${m.kp}.jpg`;
+    return (m && m.poster) || '';
+  }
+  function posterUrlFallback(m) {
+    if (!m) return '';
+    if (m.kp && m.poster) return m.poster; // TMDB fallback
+    if (m && m.poster) return m.poster.replace('/w500/', '/w342/').replace('/original/', '/w500/');
+    return '';
+  }
+  function backdropUrl(m) {
+    if (m && m.backdrop) return m.backdrop;
+    if (m && m.kp) return `https://st.kp.yandex.net/images/film_big/${m.kp}.jpg`;
+    return (m && m.poster) || '';
+  }
   function typeLabel(t) {
     return ({movie:'Фильм', series:'Сериал', cartoon:'Мультфильм', anime:'Аниме'})[t] || 'Тайтл';
   }
@@ -176,7 +190,7 @@
     return `
       <article class="card" data-id="${esc(m.id)}" tabindex="0" aria-label="${esc(m.title)}">
         <div class="card-poster">
-          <img src="${esc(poster)}" alt="${esc(m.title)}" loading="lazy">
+          <img src="${esc(poster)}" data-fallback-src="${esc(posterUrlFallback(m))}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">
           <div class="card-grad"></div>
           <div class="card-badges">
             <span class="card-rating ${ratingClass}">★ ${m.rating.toFixed(1)}</span>
