@@ -1,0 +1,627 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="БОСССЕР — фильмы, сериалы, аниме и мультфильмы. Смотри тренды, новинки, топы и сохраняй своё.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>БОСССЕР — фильмы, сериалы, аниме и мультфильмы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23e50914'/%3E%3Ctext x='32' y='39' font-size='34' font-family='Arial Black,Arial,sans-serif' font-weight='900' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#home" id="brand" aria-label="БОСССЕР на главную">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff3b3b"/>
+                <stop offset="100%" stop-color="#b20710"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/>
+            <path d="M20 18h14c7 0 11 3.2 11 8.5 0 3.7-1.9 6.2-5.2 7.4 4.2 1 6.8 3.9 6.8 8.2 0 6.2-4.6 9.9-12.2 9.9H20V18Z" fill="#fff" fill-opacity=".95"/>
+            <path d="M27 24.5h6.2c2.8 0 4.4 1.3 4.4 3.6s-1.6 3.7-4.4 3.7H27v-7.3Zm0 12.8h6.8c3.1 0 4.9 1.5 4.9 4s-1.8 4-4.9 4H27v-8Z" fill="url(#lg)"/>
+          </svg>
+        </span>
+        <span class="brand-name">БОСС<span>СЕР</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <button class="nav-link active" data-route="home">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-link" data-route="catalog">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+          <span>Каталог</span>
+        </button>
+        <button class="nav-link" data-route="movies">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m8 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+          <span>Фильмы</span>
+        </button>
+        <button class="nav-link" data-route="series">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 3v2M16 3v2M7 10h4M7 14h10"/></svg>
+          <span>Сериалы</span>
+        </button>
+        <button class="nav-link" data-route="top">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 7H5a2 2 0 0 0 0 4h2M17 7h2a2 2 0 0 1 0 4h-2M12 12v4M8 20h8M10 16h4"/></svg>
+          <span>Топ</span>
+        </button>
+        <button class="nav-link" data-route="my">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
+          <span>Моё</span>
+          <span class="nav-badge" id="fav-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search" id="search">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Фильм, сериал, жанр..." autocomplete="off" aria-label="Поиск">
+          <kbd class="search-kbd" id="search-kbd">/</kbd>
+          <button class="search-clear" id="search-clear" aria-label="Очистить" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn mobile-search-btn" id="mobile-search-btn" aria-label="Поиск">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <div class="avatar" title="Профиль БОСС" aria-label="Профиль">
+          <span>Б</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile search overlay -->
+  <div class="mobile-search" id="mobile-search">
+    <div class="mobile-search-bar">
+      <button class="icon-btn" id="mobile-search-back" aria-label="Назад">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <input id="mobile-search-input" class="mobile-search-input" type="search" placeholder="Что будем смотреть?" autocomplete="off">
+    </div>
+    <div class="mobile-search-hint">Введите название, жанр или год</div>
+  </div>
+
+  <main id="app">
+    <div class="view active" id="view-home">
+      <section class="hero" id="hero">
+        <div class="hero-bg" id="hero-bg">
+          <div class="hero-bg-slide active" id="hero-bg-a"></div>
+          <div class="hero-bg-slide" id="hero-bg-b"></div>
+        </div>
+        <div class="hero-vignette"></div>
+        <div class="hero-vignette-bottom"></div>
+        <div class="hero-inner">
+          <div class="hero-left">
+            <p class="hero-eyebrow" id="hero-eyebrow">
+              <span class="eyebrow-brand">БОСССЕР</span>
+              <span class="eyebrow-dot"></span>
+              <span id="hero-eyebrow-text">выбор вечера</span>
+            </p>
+            <h1 class="hero-title" id="hero-title">Загрузка...</h1>
+            <div class="hero-meta" id="hero-meta"></div>
+            <p class="hero-desc" id="hero-desc"></p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="hero-watch">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+                <span>Смотреть</span>
+              </button>
+              <button class="btn btn-glass" id="hero-more">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>Подробнее</span>
+              </button>
+              <button class="btn-icon-round" id="hero-fav" aria-label="В мой список" title="В мой список">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
+              </button>
+              <button class="btn-icon-round" id="hero-sound" aria-label="Пауза слайдшоу" title="Пауза слайдшоу">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" id="hero-sound-ico"><path d="M7 6h2.5v12H7zM14.5 6H17v12h-2.5z"/></svg>
+              </button>
+            </div>
+            <div class="hero-dots" id="hero-dots"></div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-poster-card" id="hero-poster-card">
+              <img id="hero-poster" src="" alt="" class="hero-poster-img">
+              <div class="hero-poster-glow"></div>
+              <div class="hero-poster-badge" id="hero-poster-badge">TOP</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-age" id="hero-age">16+</div>
+      </section>
+
+      <div class="rows-wrap">
+        <section class="row" data-row="continue" id="row-continue-wrap" style="display:none">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#7c5cff"></span>
+              <h2 class="row-title">Продолжить просмотр</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-arrow" data-dir="-1" data-target="row-continue" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-continue" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-continue"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#e50914"></span>
+              <h2 class="row-title">Сейчас в тренде</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="catalog" data-filter="sort=trending">Смотреть все</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-trending" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-trending" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-trending"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#f5c518"></span>
+              <h2 class="row-title">Топ-10 на БОСССЕР</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="top">Весь топ</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-top10" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-top10" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller row-scroller-top10" id="row-top10"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#22c55e"></span>
+              <h2 class="row-title">Новинки</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="catalog" data-filter="sort=new">Смотреть все</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-new" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-new" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-new"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#3b82f6"></span>
+              <h2 class="row-title">Фильмы, которые заходят с первого кадра</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="movies">Все фильмы</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-movies" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-movies" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-movies"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#a855f7"></span>
+              <h2 class="row-title">Сериалы на один вечер (и не только)</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="series">Все сериалы</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-series" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-series" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-series"></div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#fb7185"></span>
+              <h2 class="row-title">Аниме и мультфильмы</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="catalog" data-filter="type=animation">Смотреть все</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-animation" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-animation" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-animation"></div>
+        </section>
+
+        <section class="row row-genres">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#f97316"></span>
+              <h2 class="row-title">По настроению</h2>
+            </div>
+          </div>
+          <div class="genre-strip" id="genre-strip">
+            <button class="genre-chip" data-genre="Боевик"><span class="genre-emoji">💥</span><span class="genre-name">Боевик</span></button>
+            <button class="genre-chip" data-genre="Фантастика"><span class="genre-emoji">🚀</span><span class="genre-name">Фантастика</span></button>
+            <button class="genre-chip" data-genre="Комедия"><span class="genre-emoji">😄</span><span class="genre-name">Комедия</span></button>
+            <button class="genre-chip" data-genre="Драма"><span class="genre-emoji">🎭</span><span class="genre-name">Драма</span></button>
+            <button class="genre-chip" data-genre="Ужасы"><span class="genre-emoji">😱</span><span class="genre-name">Ужасы</span></button>
+            <button class="genre-chip" data-genre="Триллер"><span class="genre-emoji">🕵️</span><span class="genre-name">Триллер</span></button>
+            <button class="genre-chip" data-genre="Фэнтези"><span class="genre-emoji">🐉</span><span class="genre-name">Фэнтези</span></button>
+            <button class="genre-chip" data-genre="Криминал"><span class="genre-emoji">🕶️</span><span class="genre-name">Криминал</span></button>
+            <button class="genre-chip" data-genre="Мультфильм"><span class="genre-emoji">✨</span><span class="genre-name">Анимация</span></button>
+            <button class="genre-chip" data-genre="Аниме"><span class="genre-emoji">🌸</span><span class="genre-name">Аниме</span></button>
+          </div>
+        </section>
+
+        <section class="row">
+          <div class="row-head">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#14b8a6"></span>
+              <h2 class="row-title">Фантастика и фэнтези</h2>
+            </div>
+            <div class="row-controls">
+              <button class="row-link" data-goto="catalog" data-filter="genre=Фантастика">Смотреть все</button>
+              <button class="row-arrow" data-dir="-1" data-target="row-scifi" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="row-arrow" data-dir="1" data-target="row-scifi" aria-label="Вперёд"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="row-scroller" id="row-scifi"></div>
+        </section>
+      </div>
+    </div>
+    <!-- ============ CATALOG VIEW ============ -->
+    <div class="view" id="view-catalog">
+      <div class="page-hero">
+        <div class="page-hero-bg" id="catalog-hero-bg"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-inner">
+          <p class="page-kicker">БОСССЕР / каталог</p>
+          <h1 class="page-title" id="catalog-title">Каталог</h1>
+          <p class="page-sub" id="catalog-sub">Все фильмы, сериалы, мультфильмы и аниме в одном месте.</p>
+        </div>
+      </div>
+
+      <div class="container catalog-layout">
+        <div class="catalog-toolbar">
+          <div class="catalog-search-wrap">
+            <svg class="catalog-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="catalog-search" class="catalog-search" type="search" placeholder="Поиск по названию..." autocomplete="off">
+          </div>
+          <div class="catalog-sort-wrap">
+            <label class="sort-label" for="sort-select">Сортировка</label>
+            <select id="sort-select" class="sort-select">
+              <option value="trending">Сначала популярные</option>
+              <option value="rating">По рейтингу</option>
+              <option value="new">Сначала новые</option>
+              <option value="year-desc">Год: по убыванию</option>
+              <option value="year-asc">Год: по возрастанию</option>
+              <option value="name">По названию</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters" id="filters">
+          <div class="filter-group">
+            <span class="filter-label">Тип</span>
+            <div class="filter-chips" id="filter-type">
+              <button class="chip active" data-type="all">Все</button>
+              <button class="chip" data-type="movie">Фильмы</button>
+              <button class="chip" data-type="series">Сериалы</button>
+              <button class="chip" data-type="cartoon">Мультфильмы</button>
+              <button class="chip" data-type="anime">Аниме</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Жанр</span>
+            <div class="filter-chips filter-chips-scroll" id="filter-genre">
+              <button class="chip active" data-genre="all">Все</button>
+              <button class="chip" data-genre="Боевик">Боевик</button>
+              <button class="chip" data-genre="Фантастика">Фантастика</button>
+              <button class="chip" data-genre="Фэнтези">Фэнтези</button>
+              <button class="chip" data-genre="Драма">Драма</button>
+              <button class="chip" data-genre="Комедия">Комедия</button>
+              <button class="chip" data-genre="Триллер">Триллер</button>
+              <button class="chip" data-genre="Ужасы">Ужасы</button>
+              <button class="chip" data-genre="Криминал">Криминал</button>
+              <button class="chip" data-genre="Приключения">Приключения</button>
+              <button class="chip" data-genre="Детектив">Детектив</button>
+              <button class="chip" data-genre="Мультфильм">Мультфильм</button>
+              <button class="chip" data-genre="Аниме">Аниме</button>
+            </div>
+          </div>
+          <div class="filter-group filter-group-right">
+            <span class="filter-count" id="catalog-count">0 тайтлов</span>
+            <button class="btn-reset" id="filters-reset" type="button">Сбросить</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <div class="catalog-empty" id="catalog-empty" style="display:none">
+          <div class="empty-icon">🔎</div>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте изменить фильтры или поисковый запрос.</p>
+          <button class="btn btn-glass" id="empty-reset">Сбросить фильтры</button>
+        </div>
+        <div class="catalog-more-wrap">
+          <button class="btn btn-glass btn-wide" id="catalog-more" style="display:none">Показать ещё</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TOP VIEW ============ -->
+    <div class="view" id="view-top">
+      <div class="page-hero page-hero-compact">
+        <div class="page-hero-bg" id="top-hero-bg"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-inner">
+          <p class="page-kicker">БОСССЕР / рейтинг</p>
+          <h1 class="page-title">Топ тайтлов</h1>
+          <p class="page-sub">Лучшее по оценкам: фильмы, сериалы, аниме и мультфильмы, которые стоит посмотреть.</p>
+        </div>
+      </div>
+      <div class="container top-layout">
+        <div class="top-tabs" id="top-tabs">
+          <button class="chip active" data-top="all">Все</button>
+          <button class="chip" data-top="movie">Фильмы</button>
+          <button class="chip" data-top="series">Сериалы</button>
+          <button class="chip" data-top="cartoon">Мультфильмы</button>
+          <button class="chip" data-top="anime">Аниме</button>
+        </div>
+        <div class="top-list" id="top-list"></div>
+      </div>
+    </div>
+
+    <!-- ============ MY LIST VIEW ============ -->
+    <div class="view" id="view-my">
+      <div class="page-hero page-hero-compact">
+        <div class="page-hero-bg" id="my-hero-bg"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-inner">
+          <p class="page-kicker">БОСССЕР / коллекция</p>
+          <h1 class="page-title">Моё</h1>
+          <p class="page-sub">Ваш список «Смотреть позже» и история того, что вы открывали.</p>
+        </div>
+      </div>
+      <div class="container my-layout">
+        <div class="my-section">
+          <div class="row-head row-head-static">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#e50914"></span>
+              <h2 class="row-title">Мой список</h2>
+            </div>
+            <span class="my-count" id="my-fav-count">0</span>
+          </div>
+          <div class="catalog-grid" id="my-fav-grid"></div>
+          <div class="my-empty" id="my-fav-empty">
+            <div class="empty-icon">♡</div>
+            <h3>Список пока пуст</h3>
+            <p>Нажимайте на сердечко на карточке — и тайтл появится здесь.</p>
+            <button class="btn btn-primary" id="my-go-catalog">Перейти в каталог</button>
+          </div>
+        </div>
+
+        <div class="my-section">
+          <div class="row-head row-head-static">
+            <div class="row-head-left">
+              <span class="row-accent" style="--ac:#7c5cff"></span>
+              <h2 class="row-title">Вы недавно смотрели</h2>
+            </div>
+            <button class="btn-reset" id="clear-history" type="button">Очистить</button>
+          </div>
+          <div class="catalog-grid" id="my-history-grid"></div>
+          <div class="my-empty my-empty-small" id="my-history-empty">
+            <p>История пока пустая. Откройте любой тайтл — он появится здесь.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация">
+    <button class="mobile-nav-btn active" data-route="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      <span>Главная</span>
+    </button>
+    <button class="mobile-nav-btn" data-route="catalog">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+      <span>Каталог</span>
+    </button>
+    <button class="mobile-nav-btn" data-route="top">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 7H5a2 2 0 0 0 0 4h2M17 7h2a2 2 0 0 1 0 4h-2M12 12v4M8 20h8M10 16h4"/></svg>
+      <span>Топ</span>
+    </button>
+    <button class="mobile-nav-btn" data-route="my">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
+      <span>Моё</span>
+      <span class="mobile-nav-badge" id="fav-badge-mobile">0</span>
+    </button>
+  </nav>
+  <!-- ==================== TITLE MODAL ==================== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Детали">
+      <button class="modal-close" id="modal-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-hero" id="modal-hero">
+        <div class="modal-hero-bg" id="modal-hero-bg"></div>
+        <div class="modal-hero-vignette"></div>
+        <div class="modal-hero-content">
+          <p class="modal-eyebrow" id="modal-eyebrow">БОСССЕР</p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-meta" id="modal-meta"></div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="modal-watch">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+              <span id="modal-watch-text">Смотреть</span>
+            </button>
+            <button class="btn btn-glass" id="modal-trailer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m9 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+              <span>Трейлер</span>
+            </button>
+            <button class="btn btn-glass" id="modal-fav">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" id="modal-fav-ico"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
+              <span id="modal-fav-text">В мой список</span>
+            </button>
+            <button class="btn-icon-round" id="modal-share" aria-label="Скопировать название" title="Скопировать название">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V3M8 7l4-4 4 4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-main">
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-player" id="modal-player-wrap">
+            <div class="modal-player-head">
+              <span class="modal-player-label">
+                <span class="dot-live"></span>
+                <span id="modal-player-label">Плеер</span>
+              </span>
+              <span class="modal-player-note" id="modal-player-note">Выберите источник</span>
+            </div>
+            <div class="modal-player-frame" id="modal-player-frame">
+              <video id="modal-video" class="modal-video" controls playsinline preload="metadata"></video>
+              <iframe id="modal-iframe" src="" title="Плеер" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+              <div class="modal-player-placeholder" id="modal-player-placeholder">
+                <div class="placeholder-inner">
+                  <button class="placeholder-play" id="modal-placeholder-play" type="button" aria-label="Смотреть">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+                  </button>
+                  <p id="modal-player-hint">Нажмите «Смотреть», чтобы запустить плеер</p>
+                  <p class="placeholder-note" id="modal-player-hint2">Для большинства тайтлов доступен трейлер. Полные фильмы/серии можно добавить по своей прямой ссылке.</p>
+                </div>
+              </div>
+            </div>
+            <div class="player-switch" id="player-switch" style="display:none">
+              <span class="player-switch-label">Источник:</span>
+              <div class="player-switch-btns" id="player-switch-btns"></div>
+              <a class="player-external" id="player-external" href="#" target="_blank" rel="noopener" style="display:none">Открыть во вкладке ↗</a>
+              <span class="player-switch-hint" id="player-switch-hint">Если не грузится — попробуйте другой источник</span>
+            </div>
+            <div class="modal-source-bar" id="modal-source-bar">
+              <div class="source-left">
+                <label class="source-label" for="modal-source-input">Своя ссылка на видео (MP4/M3U8/YouTube):</label>
+                <div class="source-row">
+                  <input id="modal-source-input" class="source-input" type="url" placeholder="https://... (прямая ссылка на видео или YouTube)" autocomplete="off">
+                  <button class="btn btn-glass btn-small" id="modal-source-apply" type="button">Включить</button>
+                </div>
+              </div>
+              <button class="btn-reset source-save" id="modal-source-save" type="button">Сохранить для этого тайтла</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-aside">
+          <div class="modal-fact"><span class="fact-label">Год</span><span class="fact-value" id="fact-year"></span></div>
+          <div class="modal-fact"><span class="fact-label">Жанр</span><span class="fact-value" id="fact-genre"></span></div>
+          <div class="modal-fact"><span class="fact-label">Длительность</span><span class="fact-value" id="fact-duration"></span></div>
+          <div class="modal-fact"><span class="fact-label">Страна</span><span class="fact-value" id="fact-country"></span></div>
+          <div class="modal-fact"><span class="fact-label">Рейтинг</span><span class="fact-value" id="fact-rating"></span></div>
+          <div class="modal-fact"><span class="fact-label">Возраст</span><span class="fact-value" id="fact-age"></span></div>
+        </div>
+      </div>
+      <div class="modal-similar">
+        <div class="row-head row-head-static">
+          <div class="row-head-left">
+            <span class="row-accent" style="--ac:#e50914"></span>
+            <h3 class="row-title row-title-sm">Похожее на БОСССЕР</h3>
+          </div>
+        </div>
+        <div class="row-scroller" id="modal-similar-row"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRAILER LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <button class="modal-close lightbox-close" id="lightbox-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lightbox-frame">
+        <iframe id="lightbox-iframe" src="" title="Трейлер" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff3b3b"/><stop offset="100%" stop-color="#b20710"/></linearGradient></defs>
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg2)"/>
+              <path d="M20 18h14c7 0 11 3.2 11 8.5 0 3.7-1.9 6.2-5.2 7.4 4.2 1 6.8 3.9 6.8 8.2 0 6.2-4.6 9.9-12.2 9.9H20V18Z" fill="#fff" fill-opacity=".95"/>
+              <path d="M27 24.5h6.2c2.8 0 4.4 1.3 4.4 3.6s-1.6 3.7-4.4 3.7H27v-7.3Zm0 12.8h6.8c3.1 0 4.9 1.5 4.9 4s-1.8 4-4.9 4H27v-8Z" fill="url(#lg2)"/>
+            </svg>
+          </span>
+          <span class="footer-logo-text">БОСС<span>СЕР</span></span>
+        </div>
+        <p class="footer-tagline">Твой личный кинотеатр. Фильмы, сериалы, аниме и мультфильмы — всё в одном месте.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://www.youtube.com/results?search_query=%D1%82%D1%80%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D1%8B+%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%BE%D0%B2" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+          </a>
+          <a class="footer-social" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9.9 15.6 9.7 19c.4 0 .6-.2.9-.4l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.8l2.9-13.6c.3-1.2-.4-1.7-1.2-1.4L2.8 10.6c-1.2.5-1.1 1.1-.2 1.4l4.4 1.4 10.2-6.5c.5-.3.9-.1.6.2l-8 7.5Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 class="footer-title">Разделы</h4>
+          <a href="#home" data-route="home">Главная</a>
+          <a href="#catalog" data-route="catalog">Каталог</a>
+          <a href="#movies" data-route="movies">Фильмы</a>
+          <a href="#series" data-route="series">Сериалы</a>
+          <a href="#top" data-route="top">Топ</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Жанры</h4>
+          <a href="#catalog" data-footer-genre="Боевик">Боевики</a>
+          <a href="#catalog" data-footer-genre="Комедия">Комедии</a>
+          <a href="#catalog" data-footer-genre="Фантастика">Фантастика</a>
+          <a href="#catalog" data-footer-genre="Ужасы">Ужасы</a>
+          <a href="#catalog" data-footer-genre="Аниме">Аниме</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">БОСССЕР</h4>
+          <p class="footer-note">Учебный демо-проект. Постеры и трейлеры принадлежат их правообладателям и используются в ознакомительных целях.</p>
+          <p class="footer-note footer-note-dim">Сделано с любовью к кино 🍿</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 БОСССЕР. Все права на контент принадлежат правообладателям.</span>
+        <span class="footer-made">Made by BOSS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
