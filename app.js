@@ -161,7 +161,7 @@
         <article class="card card-top10" data-id="${esc(m.id)}" tabindex="0" aria-label="${esc(m.title)}">
           <div class="top10-num">${topIndex}</div>
           <div class="card-poster">
-            <img src="${esc(poster)}" alt="${esc(m.title)}" loading="lazy">
+            <img src="${esc(poster)}" data-fallback-src="${esc(posterUrlFallback(m))}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">
             <div class="card-grad"></div>
             <button class="card-fav ${liked?'liked':''}" data-fav-id="${esc(m.id)}" aria-label="В мой список">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
@@ -533,7 +533,7 @@
       <article class="top-item" data-id="${esc(m.id)}" tabindex="0">
         <div class="top-rank ${i<3 ? 'top-'+(i+1):''}">${i+1}</div>
         <div class="top-poster">
-          <img src="${esc(posterUrl(m))}" alt="${esc(m.title)}" loading="lazy">
+          <img src="${esc(posterUrl(m))}" data-fallback-src="${esc(posterUrlFallback(m))}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer">
         </div>
         <div class="top-info">
           <h3 class="top-name">${esc(m.title)}</h3>
@@ -643,11 +643,20 @@
   const PLAYER_NAME_MAP = { collaps:'Collaps', kodik:'Kodik', videocdn:'VideoCDN', alloha:'Alloha', turbo:'Turbo', hdvb:'HDVB', ashdi:'Ashdi', vibix:'Vibix', voidboost:'Voidboost', cdnmovies:'CDNMovies', bofcc:'BOFCC' };
 
   async function fetchKpPlayers(kp) {
-    const url = `https://fbcdnplayer.com/api/players?kinopoisk=${encodeURIComponent(kp)}`;
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('players api error');
-    const data = await res.json();
-    const list = (data && data.data) ? data.data : [];
+    const urls = [
+      `https://fbcdnplayer.com/api/players?kinopoisk=${encodeURIComponent(kp)}`,
+      `https://fbcdnplayer.com/api/players?kinopoisk_id=${encodeURIComponent(kp)}`
+    ];
+    let list = [];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const arr = (data && data.data) ? data.data : [];
+        if (arr.length) { list = arr; break; }
+      } catch {}
+    }
     const out = [];
     const seen = new Set();
     for (const p of list) {
@@ -658,7 +667,6 @@
       if (seen.has(key)) continue;
       seen.add(key);
       const name = PLAYER_NAME_MAP[type] || (p.type ? String(p.type) : 'Плеер');
-      // prefer first translation url if present
       let playUrl = p.iframeUrl;
       if (Array.isArray(p.translations) && p.translations.length) {
         const t = p.translations.find(x => x && x.iframeUrl) || p.translations[0];
@@ -675,7 +683,13 @@
   }
 
   function getFallbackPlayers(kp) {
-    return BOSSER_PLAYERS.map((fn, i) => ({ type:'embed', url: fn(kp), label: `Источник ${i+1}`, provider:'direct' }));
+    // Direct clean embed mirrors (same style as reference). Put first as most reliable fallback.
+    const ordered = [
+      (id) => `https://api.kinogram.best/embed/kp/${encodeURIComponent(id)}?sw=no`,
+      (id) => `https://api.delivembd.ws/embed/kp/${encodeURIComponent(id)}?sw=no`,
+      (id) => `https://api.linktodo.ws/embed/kp/${encodeURIComponent(id)}?sw=no`,
+    ];
+    return ordered.map((fn, i) => ({ type:'embed', url: fn(kp), label: `Источник ${i+1}`, provider:'direct' }));
   }
 
   let currentPlayers = [];
@@ -1318,13 +1332,35 @@
   // image fallback
   document.addEventListener('error', (e) => {
     const img = e.target;
-    if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
-      img.dataset.fallback = '1';
+    if (!img || img.tagName !== 'IMG') return;
+    if (img.dataset.fallbackTried === '1') {
+      // final placeholder
+      if (img.dataset.fallbackDone) return;
+      img.dataset.fallbackDone = '1';
       img.style.objectFit = 'cover';
-      img.style.background = 'linear-gradient(135deg,#2a2a35,#14141a)';
-      img.alt = img.alt || 'Постер';
-      img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#2b2b36'/><stop offset='100%' stop-color='#14141a'/></linearGradient></defs><rect width='400' height='600' fill='url(#g)'/><circle cx='200' cy='270' r='44' fill='none' stroke='#e50914' stroke-width='4'/><polygon points='188,252 222,270 188,288' fill='#e50914'/><text x='200' y='360' font-family='Arial,sans-serif' font-size='28' fill='#f5f5f7' text-anchor='middle' font-weight='700'>БОСССЕР</text><text x='200' y='395' font-family='Arial,sans-serif' font-size='14' fill='#a7a7b4' text-anchor='middle'>постер недоступен</text></svg>`);
+      img.style.background = 'linear-gradient(135deg,#2b2b36,#14141a)';
+      const title = (img.alt || 'БОСССЕР').slice(0, 26);
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'>
+          <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#2b2b36'/><stop offset='100%' stop-color='#14141a'/></linearGradient></defs>
+          <rect width='400' height='600' fill='url(#g)'/>
+          <circle cx='200' cy='255' r='46' fill='none' stroke='#e50914' stroke-width='4'/>
+          <polygon points='188,237 224,255 188,273' fill='#e50914'/>
+          <text x='200' y='350' font-family='Arial,sans-serif' font-size='28' fill='#f5f5f7' text-anchor='middle' font-weight='700'>БОСССЕР</text>
+          <text x='200' y='390' font-family='Arial,sans-serif' font-size='14' fill='#b0b0bb' text-anchor='middle'>${title}</text>
+        </svg>`
+      );
+      return;
     }
+    const altSrc = img.dataset.fallbackSrc;
+    if (altSrc && img.src !== altSrc) {
+      img.dataset.fallbackTried = '1';
+      img.src = altSrc;
+      return;
+    }
+    // no alt src -> placeholder
+    img.dataset.fallbackTried = '1';
+    img.dispatchEvent(new Event('error'));
   }, true);
 
   if (document.readyState === 'loading') {
